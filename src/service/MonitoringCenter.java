@@ -10,16 +10,17 @@ public class MonitoringCenter {
         services.add(s);
     }
 
-    public void notifyServices(String alert) {
+    public void notifyServices(String equipmentId, String equipmentType, String alert) {
         for (ServiceObserver s : services) {
-            s.receiveAlert(alert);
+            s.receiveAlert(equipmentId, equipmentType, alert);
         }
     }
 
     public void reportAlert(Equipment e) {
         String alert = e.triggerAlert();
-        log.AlertLog.getInstance().addAlert(e.getType() + ": " + alert);
-        System.out.println("\n--- Alerte " + e.getType() + " ---");
-        notifyServices(alert);
+        log.AlertLog.getInstance().addAlert(e.getId(), e.getType(), alert);
+        System.out.println("\n--- Alert triggered | ID: " + e.getId() + " | Type: " + e.getType() + " ---");
+        System.out.println("  >> " + alert);
+        notifyServices(e.getId(), e.getType(), alert);
     }
 }
